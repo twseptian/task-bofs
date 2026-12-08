@@ -143,3 +143,4 @@ cargo run --manifest-path xtask/Cargo.toml --release -- build-all
 Each BOF lands at `bofs/<cat>/<name>/out/<name>.x64.o`. Copy the twelve release
 objects into `arsenal/`, run the `nm` audit (section 4), and keep
 `extension.json` pointing at the flat `/name.x64.o` paths.
+

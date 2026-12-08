@@ -52,3 +52,4 @@ Live validation (Dec 8, 2026, Server 2022 standard-user beacon): all 12 executed
 Host profile: Defender real-time on (4 drivers), no AppLocker/ASR/autologon, empty
 credential surface, workgroup host (not Entra-joined). SYSTEM-gated commands
 (`get_dpapi_system`) correctly denied for the standard user (0xC0000022).
+

@@ -11,7 +11,7 @@ The subset of the task-bofs suite that has been **executed and verified on live 
 | Folder | Extension | Commands | Live status |
 |---|---|---|---|
 | `taskenum/` | taskenum | `taskenum`, `taskenum -full 1` | ✅ live on 2 hosts, both modes |
-| `privkit/` | 10 × `priv-*` | privesc checks (AlwaysInstallElevated, autologon, credman, PATH-hijack, autorun, modifiable services, PS history, token privileges, UAC status, unquoted service paths) | ✅ 3 of 10 executed live (uacstatus, alwaysinstall, tokenprivs); remaining 7 same design |
+| `privkit/` | 10 × `priv-*` + `priv-enable` | privesc checks (AlwaysInstallElevated, autologon, credman, PATH-hijack, autorun, modifiable services, PS history, token privileges, UAC status, unquoted service paths) | ✅ 3 of 10 executed live (uacstatus, alwaysinstall, tokenprivs); remaining 7 same design |
 | `getsystem/` | `bof-getsystem` | Control test: winlogon token duplication | designed to FAIL for standard users (requires SeDebug) - proves host hardening |
 
 ## Install

@@ -134,6 +134,27 @@
       ],
       "arguments": [],
       "entrypoint": "go"
+    },
+    {
+      "command_name": "priv-enable",
+      "help": "enumerate + enable all privileges present in the current token",
+      "long_help": "Lists every privilege in the beacon token and attempts AdjustTokenPrivileges(ENABLED) on present-but-disabled ones (apply 1, default). apply 0 = enumeration only. ERROR_NOT_ALL_ASSIGNED lines = privilege present but not granted by policy (the finding). On SYSTEM beacons SeDebug/SeTcb/etc. enable cleanly.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/priv-enable.x64.o"
+        }
+      ],
+      "arguments": [
+        {
+          "name": "apply",
+          "type": "int",
+          "desc": "1 = enable present-but-disabled privileges (default); 0 = enumerate only",
+          "optional": true
+        }
+      ],
+      "entrypoint": "go"
     }
   ]
 }
