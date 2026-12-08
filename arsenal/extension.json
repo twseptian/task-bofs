@@ -1,0 +1,177 @@
+{
+  "name": "arsenal",
+  "version": "1.0.0",
+  "extension_author": "twseptian",
+  "original_author": "memN0ps (armory-rs)",
+  "repo_url": "https://github.com/memN0ps/armory-rs",
+  "commands": [
+    {
+      "command_name": "aadjoininfo",
+      "help": "Retrieves Azure AD / Entra ID join information for the local device using NetGetAadJoinInformation. Dynamically loads th",
+      "long_help": "Retrieves Azure AD / Entra ID join information for the local device using NetGetAadJoinInformation. Dynamically loads the function from netapi32.dll via LoadLibraryA/GetProcAddress to avoid linker iss",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/aadjoininfo.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "get_session_info",
+      "help": "Retrieves logon session information for the current process token using `LsaGetLogonSessionData`. Displays user name, au",
+      "long_help": "Retrieves logon session information for the current process token using `LsaGetLogonSessionData`. Displays user name, authentication package, logon type, session ID, logon server, DNS domain, UPN, pro",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/get_session_info.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "get_dpapi_system",
+      "help": "Retrieves DPAPI system keys from LSA secrets by querying `DPAPI_SYSTEM` and `G$BCKUPKEY_PREFERRED` private data via `Lsa",
+      "long_help": "Retrieves DPAPI system keys from LSA secrets by querying `DPAPI_SYSTEM` and `G$BCKUPKEY_PREFERRED` private data via `LsaRetrievePrivateData`.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/get_dpapi_system.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "credman",
+      "help": "Enumerates credentials available to the current logon session through the Windows Credential Manager API and prints boun",
+      "long_help": "Enumerates credentials available to the current logon session through the Windows Credential Manager API and prints bounded credential blobs.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/credman.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "credentialfiles",
+      "help": "Reports the presence and size of common developer, cloud, CI/CD, package, container, and SSH credential files for the cu",
+      "long_help": "Reports the presence and size of common developer, cloud, CI/CD, package, container, and SSH credential files for the current user. It never reads or prints file contents.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/credentialfiles.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "autologon",
+      "help": "Reads the Windows Winlogon AutoAdminLogon configuration and reports any configured account and plaintext password values",
+      "long_help": "Reads the Windows Winlogon AutoAdminLogon configuration and reports any configured account and plaintext password values. It does not change the registry.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/autologon.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "driversigs",
+      "help": "Enumerates kernel-mode driver services and checks their binary paths against known EDR/AV vendor signatures. Helps ident",
+      "long_help": "Enumerates kernel-mode driver services and checks their binary paths against known EDR/AV vendor signatures. Helps identify security products on the target system.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/driversigs.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "asrstatus",
+      "help": "Enumerates locally configured and policy-backed Attack Surface Reduction rules and exclusions without changing Microsoft",
+      "long_help": "Enumerates locally configured and policy-backed Attack Surface Reduction rules and exclusions without changing Microsoft Defender settings.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/asrstatus.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "defenderexclusions",
+      "help": "Enumerates configured path, process, extension, and IP-address exclusions. Registry configuration is reported as configu",
+      "long_help": "Enumerates configured path, process, extension, and IP-address exclusions. Registry configuration is reported as configuration evidence, not proof that an exclusion is currently effective.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/defenderexclusions.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "applocker",
+      "help": "Reports Application Identity service state and the configured enforcement mode and rule count for each AppLocker collect",
+      "long_help": "Reports Application Identity service state and the configured enforcement mode and rule count for each AppLocker collection.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/applocker.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "enumlocalsessions",
+      "help": "Enumerates all active and disconnected local sessions on the current host using the Windows Terminal Services API (`WTSE",
+      "long_help": "Enumerates all active and disconnected local sessions on the current host using the Windows Terminal Services API (`WTSEnumerateSessionsA`). For each qualifying session, displays the session ID, windo",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/enumlocalsessions.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    },
+    {
+      "command_name": "certenum",
+      "help": "Enumerates Current User and Local Machine personal certificate stores, including subject, issuer, expiry, enhanced-key u",
+      "long_help": "Enumerates Current User and Local Machine personal certificate stores, including subject, issuer, expiry, enhanced-key usages, SHA-1 thumbprint, and private-key presence.",
+      "files": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "path": "/certenum.x64.o"
+        }
+      ],
+      "arguments": [],
+      "entrypoint": "go"
+    }
+  ]
+}

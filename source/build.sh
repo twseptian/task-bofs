@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh — compile the BOF suite into COFF objects for distribution
+# build.sh - compile the BOF suite into COFF objects for distribution
 # Outputs land in the sibling extension folders, ready for `extensions load`.
 #
 # Requirements: mingw-w64 cross compiler (x86_64-w64-mingw32-gcc).

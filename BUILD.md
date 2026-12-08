@@ -112,3 +112,34 @@ release: the object files are byte-identical to the repository copies and to the
 rebuild differs byte-wise from a shipped object, that is normal (compiler version
 differences); what matters is that the audit in section 3 passes and the load test
 succeeds.
+
+## 8. Build the arsenal suite (Rust, from memN0ps/armory-rs)
+
+Prerequisites: rustup, plus the pinned toolchain (the armory-rs tree carries
+`rust-toolchain.toml` = nightly-2025-01-25 with rust-src), and `boflink`
+installed with a toolchain of 1.91+ (run the install from outside the armory
+tree so the pin does not apply):
+
+```bash
+rustup toolchain install nightly-2025-01-25 --profile minimal --component rust-src
+rustup target add x86_64-pc-windows-gnu --toolchain nightly-2025-01-25
+cd /tmp && cargo +stable install --git https://github.com/MEhrn00/boflink boflink --locked
+```
+
+The workspace also expects the `rustbof/` crate beside it (not committed upstream):
+
+```bash
+git clone https://github.com/joaoviictorti/rustbof <armory-root>/rustbof
+cd <armory-root>
+cargo fetch                                            # prime the registry cache
+# offline build-std also needs the sysroot library deps cached, with the
+# pinned toolchain (missing this step fails the build at panic_abort):
+cd ~/.rustup/toolchains/nightly-2025-01-25-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library
+rustup run nightly-2025-01-25 cargo fetch
+cd <armory-root>
+cargo run --manifest-path xtask/Cargo.toml --release -- build-all
+```
+
+Each BOF lands at `bofs/<cat>/<name>/out/<name>.x64.o`. Copy the twelve release
+objects into `arsenal/`, run the `nm` audit (section 4), and keep
+`extension.json` pointing at the flat `/name.x64.o` paths.
