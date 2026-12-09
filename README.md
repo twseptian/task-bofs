@@ -2,8 +2,6 @@
 
 The subset of the task-bofs suite that has been **executed and verified on live beacons** (Windows 10 workstation + Windows Server 2022), packaged for distribution. Full test results: [RELEASE-NOTES-v1.0.md](RELEASE-NOTES-v1.0.md). Related package: [tasksuite/](tasksuite/) (taskhijack/taskrestore - built, full live matrix pending).
 
-**Version:** 1.0.0 · **Author:** twseptian · **Target:** Windows x64, Sliver 1.7.x+
-
 > For use only on systems you are authorized to test.
 
 ## Packages
