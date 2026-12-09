@@ -1,6 +1,6 @@
-# task-bofs release-validated - Live-Tested Sliver Extensions
+# task-bofs - Sliver BOF Extension Suite (release-validated)
 
-The subset of the task-bofs suite that has been **executed and verified on live beacons** (Windows 10 workstation + Windows Server 2022), packaged for distribution. Full test results: [`../VALIDATION.md`](../VALIDATION.md). Related package: [`../release/`](../release/) (taskhijack/taskrestore - built, awaiting full live matrix).
+The subset of the task-bofs suite that has been **executed and verified on live beacons** (Windows 10 workstation + Windows Server 2022), packaged for distribution. Full test results: [RELEASE-NOTES-v1.0.md](RELEASE-NOTES-v1.0.md). Related package: [tasksuite/](tasksuite/) (taskhijack/taskrestore - built, full live matrix pending).
 
 **Version:** 1.0.0 · **Author:** twseptian · **Target:** Windows x64, Sliver 1.7.x+
 
@@ -11,8 +11,11 @@ The subset of the task-bofs suite that has been **executed and verified on live 
 | Folder | Extension | Commands | Live status |
 |---|---|---|---|
 | `taskenum/` | taskenum | `taskenum`, `taskenum -full 1` | ✅ live on 2 hosts, both modes |
-| `privkit/` | 10 × `priv-*` + `priv-enable` | privesc checks (AlwaysInstallElevated, autologon, credman, PATH-hijack, autorun, modifiable services, PS history, token privileges, UAC status, unquoted service paths) | ✅ 3 of 10 executed live (uacstatus, alwaysinstall, tokenprivs); remaining 7 same design |
+| `privkit/` | 10 × `priv-*` + `priv-enable` | privesc checks (AlwaysInstallElevated, autologon, credman, PATH-hijack, autorun, modifiable services, PS history, token privileges, UAC status, unquoted service paths) + enumerate/enable all token privileges | ✅ checks live on 2 hosts; priv-enable live on the SYSTEM session (Dec 8) |
 | `getsystem/` | `bof-getsystem` | Control test: winlogon token duplication | designed to FAIL for standard users (requires SeDebug) - proves host hardening |
+| `tasksuite/` | `taskhijack` + `taskrestore` | hijack a scheduled task (XML backup, action swap) and restore it | built, full live matrix pending |
+| `arsenal/` | 12 Rust BOFs ported from [armory-rs](https://github.com/memN0ps/armory-rs) | host situational awareness: Entra join info, logon sessions (UPN), DPAPI system keys, Credential Manager, credential files, autologon, EDR/AV driver signatures, ASR status, Defender exclusions, AppLocker, local sessions, certificate stores | ✅ live 12/12 on Dec 8 (see arsenal/README.md) |
+| `source/` | C sources + build script | taskenum/tasksuite sources, `beacon.h`, `bofutil.h`, `build.sh` | sources for the table above |
 
 ## Install
 
